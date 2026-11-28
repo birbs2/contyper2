@@ -52,7 +52,6 @@ class Reference(CTWindow):
         self.widget = QWidget()
         super().__init__("Ct Reference")
         self.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint, True)
-        self.init_ui()
 
     def init_ui(self):
         layout = QVBoxLayout(self.widget)
