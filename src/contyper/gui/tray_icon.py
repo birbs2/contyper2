@@ -1,14 +1,17 @@
 import subprocess
+import sys
 from typing import override
 
 from PyQt6.QtCore import QPoint
 from PyQt6.QtGui import QIcon, QAction
-from PyQt6.QtWidgets import QSystemTrayIcon
+from PyQt6.QtWidgets import QSystemTrayIcon, QMainWindow, QDialog
 
 from src.contyper.core.config import config as cf
+from src.contyper.gui.error_window import ErrorDisplay
 from src.contyper.gui.reference import Reference
 from src.contyper.gui.settings import Settings
-from src.contyper.gui.util import CTMenu
+from src.contyper.gui.util import CTMenu, CTWindow
+
 
 class RunAction(QAction):
     def __init__(self, parent):
@@ -39,6 +42,16 @@ class TrayIcon(QSystemTrayIcon):
         super().__init__()
         self.menu = CTMenu()
         self.app = app
+
+        while True:
+            try:
+                cf.reload_rs()
+                break
+            except Exception as e:
+                error_window = ErrorDisplay(app, e)
+                if error_window.exec() != QDialog.DialogCode.Accepted:
+                    app.quit()
+                    sys.exit()
 
         self.reference = Reference()
         self.settings = Settings()

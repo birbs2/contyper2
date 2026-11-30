@@ -198,10 +198,13 @@ class FileWidget(CTWidget):
 
     def create_button(self, path):
         button_string = "✓   " if path == self.selected_path else ""
-        button_string += cf.get_title(path)
-        button = QPushButton(button_string)
-        button.clicked.connect(partial(lambda x: self.set_rs(x), path))
-        return button
+        try:
+            button_string += cf.get_title(path)
+            button = QPushButton(button_string)
+            button.clicked.connect(partial(lambda x: self.set_rs(x), path))
+            return button
+        except (TypeError, KeyError) as e: # searching for a title (or yaml) that does not exist
+            pass
 
     def set_rs(self, path):
         self.selected_path = path

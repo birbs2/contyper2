@@ -13,7 +13,6 @@ class CTConfig(configparser.ConfigParser):
         self.path = Path(__file__).parent.parent.resolve()
         self.ruleset = None
         self.read(self.joinpath("core", "options.ini"))
-        self.reload_rs()
 
     def joinpath(self, *args):
         return self.path.joinpath(*args)
@@ -22,10 +21,11 @@ class CTConfig(configparser.ConfigParser):
         with open(path, "r", encoding="utf-8") as file:
             return yaml.safe_load(file)["title"]
 
-    def write_(self):
+    def write_(self, reload = True):
         with open(self.joinpath("core", "options.ini"), "w") as configfile:
             self.write(configfile)
-        self.reload_rs()
+        if reload:
+            self.reload_rs()
         self.ruleset.dump(self.joinpath("rs.json"))
 
     def rel_from_presets(self, path: Path):
@@ -34,13 +34,17 @@ class CTConfig(configparser.ConfigParser):
     def rel_from_custom(self, path: Path):
         return path.relative_to(self.joinpath(self.get("Files", "rulesetdir")))
 
+    def rel_from_closest(self, path: Path):
+        if path.resolve().is_relative_to(self.joinpath("presets")):
+            return self.rel_from_presets(path)
+        elif path.resolve().is_relative_to(self.joinpath(self.get("Files", "rulesetdir"))):
+            return self.rel_from_custom(path)
+        else:
+            return path
+
     def reload_rs(self):
-        try:
-            self.ruleset = Ruleset(Path(self.get("Files", "selectedfile")))
-            self.set("Shortcuts", "layers", str(self.ruleset.num_layers))
-        except OSError:
-            self.set("Files", "selectedfile", str(self.joinpath("presets", "CT_ipa.yaml")))
-            self.write_()
+        self.ruleset = Ruleset(Path(self.get("Files", "selectedfile")))
+        self.set("Shortcuts", "layers", str(self.ruleset.num_layers))
 
 
 config = CTConfig()
