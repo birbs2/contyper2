@@ -1,1 +1,5 @@
+/main.spec
 .idea
+build/
+dist/
+/src/contyper/gui/options.ini

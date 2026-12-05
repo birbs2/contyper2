@@ -50,7 +50,7 @@ parseHotkeyShorthand(str) {
 }
 
 getFromIni(section, key) {
-    return IniRead("core\options.ini", section, key)
+    return IniRead(A_ScriptDir . "\options.ini", section, key)
 }
 
 class Ruleset {
