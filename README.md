@@ -1,3 +1,5 @@
+<img src="src/contyper/assets/logo.svg" alt="Ct2 Logo" width="200pt"/>
+
 # Contyper 2
 
 Contyper 2 (Ct2) is a program that makes it really easy for conlangers to type any characters you might want. It is my attempt at fixing one of my biggest issues while conlanging: Special characters.
