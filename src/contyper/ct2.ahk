@@ -1,6 +1,8 @@
 ﻿#Include JSON.ahk
 #SingleInstance Force
 
+global OptionsPath := A_Args[1]
+
 FileEncoding("UTF-8")
 
 >!Esc::ExitApp
@@ -50,7 +52,7 @@ parseHotkeyShorthand(str) {
 }
 
 getFromIni(section, key) {
-    return IniRead(A_ScriptDir . "\..\..\options.ini", section, key)
+    return IniRead(OptionsPath, section, key)
 }
 
 class Ruleset {

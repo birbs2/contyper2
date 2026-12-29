@@ -11,49 +11,26 @@ from src.contyper.gui.util import CTWindow
 
 def is_diacrtic(char):
     return (
-            len(char) > 1
-            or unicodedata.combining(char) > 0
+            len(char) == 1
+            and unicodedata.combining(char) > 0
     )
 
 class ReferenceScrollArea(QScrollArea):
     def __init__(self, parent):
         super().__init__(parent)
         self.setWidgetResizable(True)
-        self.margin = 12
-        self.menu_button = QToolButton(self.viewport())
-        self.menu_button.setIcon(QIcon(str(cf.joinpath("assets", "hamburger.png"))))
-        self.menu_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
-        self.menu = QMenu(self.menu_button)
-        self.menu_button.setMenu(self.menu)
-
-        coming_soon = QAction("coming soon", self)
-        self.menu.addAction(coming_soon)
-
-        self.viewport().installEventFilter(self)
-        self.reposition()
-
-    def eventFilter(self, a0, a1):
-        if a0 is self.viewport() and a1.type() == QEvent.Type.Resize:
-            self.reposition()
-        return super().eventFilter(a0, a1)
-
-    def reposition(self):
-        viewport = self.viewport()
-        button = self.menu_button
-        button.adjustSize()
-        button.move(
-            viewport.width() - button.width() - self.margin,
-            viewport.height() - button.height() - self.margin
-        )
-        button.raise_()
+        self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
 
 class Reference(CTWindow):
     def __init__(self):
-        self.widget = QWidget()
         super().__init__("Ct Reference")
+        self.widget = QWidget()
         self.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint, True)
 
+
     def init_ui(self):
+        self.widget = QWidget()
         layout = QVBoxLayout(self.widget)
         scroll_area = ReferenceScrollArea(self)
         scroll_area.setWidgetResizable(True)
@@ -62,6 +39,7 @@ class Reference(CTWindow):
         for section_title, section in cf.ruleset.sections.items():
             section_title_layout = QHBoxLayout()
             section_title_widget = QLabel(section_title)
+            section_title_widget.setMinimumWidth(1)
             section_title_layout.addWidget(section_title_widget)
             separator_line = QFrame()
             separator_line.setFrameShape(QFrame.Shape.HLine)
@@ -76,10 +54,15 @@ class Reference(CTWindow):
                 (entry, loop), = loop_data.items()
                 entry_label = QLabel(entry)
                 entry_label.setObjectName("entryLabel")
-                loop_string = "<br>".join([f"<b>{"◌" if is_diacrtic(item) else ""}{item}</b>" for item in loop])
+                loop_string = "<br>".join([f"{"◌" if is_diacrtic(item) else ""}{item}" for item in loop])
                 loop_label = QLabel(loop_string)
                 loop_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
                 loop_layout.addWidget(entry_label)
                 loop_layout.addWidget(loop_label)
                 section_layout.addWidget(loop_widget)
+                print(loop_label.font().pointSize())
         layout.addStretch(1)
+
+    def wire(self, file_widget):
+        file_widget.rs_changed.connect(self.show)
+

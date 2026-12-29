@@ -1,6 +1,7 @@
 from functools import partial
 from pathlib import Path
 
+from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtWidgets import QTabWidget, QLabel, QWidget, QGridLayout, QPushButton, QCheckBox, QDialog, QHBoxLayout, \
     QVBoxLayout, QFileDialog, QTextEdit
 
@@ -15,17 +16,21 @@ def change_list_size(L, size):
     return L[:size]
 
 class Settings(CTWindow):
-    def __init__(self):
+    def __init__(self, reference):
         super().__init__("Ct Settings")
+        self.file_tab = QWidget()
+        self.keybind_tab = QWidget()
+        self.reference = reference
 
     def init_ui(self):
         widget = QTabWidget(self)
 
-        file_tab = FileWidget(self)
-        widget.addTab(file_tab, "Files")
+        self.file_tab = FileWidget(self)
+        widget.addTab(self.file_tab, "Files")
+        self.reference.wire(self.file_tab)
 
-        keybind_tab = KeybindWidget(self)
-        widget.addTab(keybind_tab, "Keybinds")
+        self.keybind_tab = KeybindWidget(self)
+        widget.addTab(self.keybind_tab, "Keybinds")
 
         self.setCentralWidget(widget)
 
@@ -72,7 +77,7 @@ class KeybindWidget(CTWidget):
         cancel_button = QPushButton("Cancel")
         cancel_button.clicked.connect(self.parent_.close)
         grid.addWidget(cancel_button, cf.ruleset.num_layers + 1, 1)
-        edit_keys_button = QPushButton("Edit Keys...")
+        edit_keys_button = QPushButton("Edit Keys")
         edit_keys_button.clicked.connect(self.edit_keys)
         grid.addWidget(edit_keys_button, cf.ruleset.num_layers + 1, 2)
         grid.setRowStretch(grid.rowCount(), 1)
@@ -138,11 +143,13 @@ class ModifierKeysWindow(QDialog):
         return codes, human
 
 class FileWidget(CTWidget):
+    rs_changed = pyqtSignal()
+
     def __init__(self, parent):
         super().__init__()
         self.current_tab = 0
         self.parent_ = parent
-        self.selected_path = Path(cf.get("Files", "selectedfile"))
+        self.selected_path = Path(cf.get_selectedfile())
         self.ruleset_directory = Path(cf.get("Files", "rulesetdir"))
         self.init_ui()
 
@@ -187,14 +194,15 @@ class FileWidget(CTWidget):
         set_ruleset_button = QPushButton("Save")
         set_ruleset_button.clicked.connect(self.save_rs)
         grid.addWidget(set_ruleset_button, 1, 1)
-        cancel_button = QPushButton("Cancel")
+        cancel_button = QPushButton("Close")
         cancel_button.clicked.connect(self.parent_.close)
         grid.addWidget(cancel_button, 1, 2)
 
     def save_rs(self):
         cf.set("Files", "rulesetdir", str(self.ruleset_directory))
-        cf.set("Files", "selectedfile", str(self.selected_path))
+        cf.set_selectedfile(self.selected_path)
         cf.write_()
+        self.rs_changed.emit()
 
     def create_button(self, path):
         button_string = "✓   " if path == self.selected_path else ""

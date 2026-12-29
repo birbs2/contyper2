@@ -11,6 +11,18 @@ QLabel#entryLabel {
     background-color: lightgray;
 }
 
+QLabel#aboutTitle {
+    font-size: 16pt;
+}
+
+QLabel#aboutInfoLabel {
+    font-size: 10pt;
+}
+
+QFrame#aboutLine {
+    color: darkgray;
+}
+
 QMenu {
 
 }

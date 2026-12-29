@@ -4,8 +4,9 @@ from typing import override
 
 from PyQt6.QtCore import QPoint
 from PyQt6.QtGui import QIcon, QAction
-from PyQt6.QtWidgets import QSystemTrayIcon, QMainWindow, QDialog
+from PyQt6.QtWidgets import QSystemTrayIcon, QMainWindow, QDialog, QApplication
 
+from contyper.gui.about_ct import AboutCT
 from src.contyper.core.config import config as cf
 from src.contyper.gui.error_window import ErrorDisplay
 from src.contyper.gui.reference import Reference
@@ -24,8 +25,9 @@ class RunAction(QAction):
 
     def clicked(self, state):
         if state:
+            print(cf.path.joinpath("options.ini"))
             self.proc = subprocess.Popen(
-                [cf.joinpath("ct2.exe")],
+                [cf.joinpath("ct2.exe"), str(cf.path.joinpath("options.ini")), str(cf.joinpath("rs.json"))],
                 creationflags=subprocess.CREATE_NO_WINDOW,
             )
             self.setText("AHK is Running")
@@ -33,12 +35,15 @@ class RunAction(QAction):
             self.parent().setToolTip("Contyper 2")
         elif self.proc is not None:
             self.proc.terminate()
+            self.proc = None
             self.setText("Run AHK")
             self.parent().setIcon(QIcon(str(cf.joinpath("assets", "logo_disabled.png"))))
             self.parent().setToolTip("Contyper 2 (stopped)")
 
+        self.parent().app.aboutToQuit.connect(self.proc.terminate)
+
 class TrayIcon(QSystemTrayIcon):
-    def __init__(self, app):
+    def __init__(self, app: QApplication):
         super().__init__()
         self.menu = CTMenu()
         self.app = app
@@ -54,7 +59,8 @@ class TrayIcon(QSystemTrayIcon):
                     sys.exit()
 
         self.reference = Reference()
-        self.settings = Settings()
+        self.settings = Settings(self.reference)
+        self.about = AboutCT()
 
         self.activated.connect(self.on_activated)
         self.init_menu()
@@ -68,9 +74,11 @@ class TrayIcon(QSystemTrayIcon):
 
     def init_menu(self):
         self.menu.addAction(RunAction(self))
-        self.add_action("Open Reference...", self.reference.show)
-        self.add_action("Open Settings...", self.settings.show)
         self.menu.addSeparator()
+        self.add_action("Open Reference", self.reference.show)
+        self.add_action("Open Settings", self.settings.show)
+        self.menu.addSeparator()
+        self.add_action("About Ct2", self.about.show)
         self.add_action("Quit", self.app.quit)
         self.setContextMenu(self.menu)
 
