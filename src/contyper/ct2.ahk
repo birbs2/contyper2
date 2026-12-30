@@ -5,6 +5,8 @@ global OptionsPath := A_Args[1]
 
 FileEncoding("UTF-8")
 
+A_IconTip := "Ct2 Core"
+
 >!Esc::ExitApp
 
 ~RAlt::Send('{Blind}{vkE8}')

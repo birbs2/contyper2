@@ -29,7 +29,7 @@ class CTConfig(configparser.ConfigParser):
             self.read(self.srcpath.joinpath("assets", "default.ini"))
             self.write_()
 
-        with open(self.joinpath("pyproject.toml"), "rb") as f:
+        with open(self.joinpath("info.toml"), "rb") as f:
             self.toml_data = tomllib.load(f)
 
         self.version = self.toml_data["project"]["version"]
