@@ -25,7 +25,6 @@ class RunAction(QAction):
 
     def clicked(self, state):
         if state:
-            print(cf.path.joinpath("options.ini"))
             self.proc = subprocess.Popen(
                 [cf.joinpath("ct2.exe"), str(cf.path.joinpath("options.ini")), str(cf.joinpath("rs.json"))],
                 creationflags=subprocess.CREATE_NO_WINDOW,

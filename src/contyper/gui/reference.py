@@ -60,7 +60,6 @@ class Reference(CTWindow):
                 loop_layout.addWidget(entry_label)
                 loop_layout.addWidget(loop_label)
                 section_layout.addWidget(loop_widget)
-                print(loop_label.font().pointSize())
         layout.addStretch(1)
 
     def wire(self, file_widget):

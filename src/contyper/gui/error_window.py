@@ -12,7 +12,6 @@ class ErrorDisplay(QDialog):
         super().__init__()
 
         layout = QGridLayout(self)
-        print(self.exception)
         exception_widget = QLabel(f"An exception occurred!<br>{self.exception}")
         exception_widget.setWordWrap(True)
         layout.addWidget(exception_widget, 0, 0, 1, 2)

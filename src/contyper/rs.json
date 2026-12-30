@@ -3,71 +3,117 @@
     "layer": 0,
     "entry": "a",
     "loop": [
-      "à",
       "â",
-      "æ"
+      "ɑ"
     ]
   },
   {
     "layer": 0,
     "entry": "c",
     "loop": [
-      "ç"
+      "č"
     ]
   },
   {
     "layer": 0,
-    "entry": "e",
+    "entry": "d",
     "loop": [
-      "é",
-      "è",
-      "ê",
-      "ë"
+      "ḍ",
+      "d̪"
+    ]
+  },
+  {
+    "layer": 0,
+    "entry": "o",
+    "loop": [
+      "ø"
+    ]
+  },
+  {
+    "layer": 0,
+    "entry": "s",
+    "loop": [
+      "š",
+      "ʃ"
+    ]
+  },
+  {
+    "layer": 0,
+    "entry": "t",
+    "loop": [
+      "ṭ",
+      "t̪"
     ]
   },
   {
     "layer": 0,
     "entry": "u",
     "loop": [
-      "ù",
-      "û",
       "ü"
+    ]
+  },
+  {
+    "layer": 0,
+    "entry": "x",
+    "loop": [
+      "χ"
+    ]
+  },
+  {
+    "layer": 0,
+    "entry": "z",
+    "loop": [
+      "ž",
+      "ʒ"
     ]
   },
   {
     "layer": 1,
     "entry": "A",
     "loop": [
-      "À",
-      "Â",
-      "Æ"
+      "Â"
     ]
   },
   {
     "layer": 1,
     "entry": "C",
     "loop": [
-      "Ç",
-      "€"
+      "Č"
     ]
   },
   {
     "layer": 1,
-    "entry": "E",
+    "entry": "D",
     "loop": [
-      "É",
-      "È",
-      "Ê",
-      "Ë"
+      "Ḍ"
+    ]
+  },
+  {
+    "layer": 1,
+    "entry": "S",
+    "loop": [
+      "Š"
+    ]
+  },
+  {
+    "layer": 1,
+    "entry": "T",
+    "loop": [
+      "Ṭ"
     ]
   },
   {
     "layer": 1,
     "entry": "U",
     "loop": [
-      "Ù",
-      "Û",
       "Ü"
+    ]
+  },
+  {
+    "layer": 1,
+    "entry": "Z",
+    "loop": [
+      "Ž"
     ]
   }
 ]

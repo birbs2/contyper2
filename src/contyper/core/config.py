@@ -15,6 +15,7 @@ DEFAULT_INI = {
 
 class CTConfig(configparser.ConfigParser):
     def __init__(self):
+        self.ruleset = None
         super().__init__()
         if getattr(sys, "frozen", False):
             self.path = Path(sys.executable).parent
@@ -22,10 +23,6 @@ class CTConfig(configparser.ConfigParser):
         else:
             self.path = Path(__file__).resolve().parents[3]
             self.srcpath = self.path / "src" / "contyper"
-        for file in self.srcpath.rglob("*"):
-            if file.is_file() and file.suffix not in {".pyc"}:
-                print(file)
-        self.ruleset = None
         if self.path.joinpath("options.ini").exists():
             self.read(self.path.joinpath("options.ini"))
         else:

@@ -42,7 +42,6 @@ class CTWindow(QMainWindow):
         for widget in self.findChildren(text_widgets):
             try:
                 size = widget.font().pointSize()
-                print(size)
                 widget.setStyleSheet(f"font-size: {size + 1}pt;")
             except AttributeError:
                 pass
@@ -52,10 +51,8 @@ class CTWindow(QMainWindow):
             try:
                 size = widget.font().pointSize()
                 widget.setStyleSheet(f"font-size: {size - 1}pt;")
-                print(widget.text(), size)
             except AttributeError:
                 pass
-        print("done!")
 
 class CTWidget(QWidget):
     def __init__(self):
