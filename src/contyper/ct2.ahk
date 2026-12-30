@@ -6,6 +6,7 @@ global OptionsPath := A_Args[1]
 FileEncoding("UTF-8")
 
 A_IconTip := "Ct2 Core"
+A_IconHidden := true
 
 >!Esc::ExitApp
 

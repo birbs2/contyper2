@@ -32,7 +32,7 @@ to be written...
 The first step to compiling is ensuring you have Python installed on your computer. For this project, I used python 3.14 so it will definitely compile with that version. To download, visit [here](https://www.python.org/downloads/release/python-31411/). Make sure when going through the installer progress, you add python.exe to PATH.
 
 ### 2. Extract the Source Code
-Once you have downloaded the ZIP file from github (on the repo main page, "<> Code" → "Download ZIP"), unzip the archive to access the source code inside. Open cmd in that extracted folder by typing `cmd` into the address bar at the top of the file explorer.
+Once you have downloaded the ZIP file from github (on the repo main page, "<> Code" → "Download ZIP"), unzip the archive to access the source code inside. Navigate into the project root folder, containing files like `.gitignore` and `main.spec`. Open cmd in that extracted folder by typing `cmd` into the address bar at the top of the file explorer.
 
 ### 3. Install dependencies
 To install the python dependencies required for Ct2 to compile, run the following commands:
@@ -53,3 +53,5 @@ To compile, install pyinstaller.
 pyinstaller main.spec
 ```
 This final line tells pyinstaller to compile the project using the configurations in the `main.spec` file.
+
+If all is successful, a `dist` folder should be created in this project root. The compiled application should be under `main\Ct2.exe`. To learn about how to use this application, see [the wiki.](https://github.com/birbs2/contyper2/wiki)

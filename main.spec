@@ -10,7 +10,7 @@ a = Analysis(
     ('src/contyper/presets', 'src/contyper/presets'),
     ('src/contyper/ct2.exe', 'src/contyper'),
     ('src/contyper/rs.json', 'src/contyper'),
-    ('src/contyper/pyproject.toml', 'src/contyper')
+    ('src/contyper/info.toml', 'src/contyper')
     ],
     hiddenimports=[],
     hookspath=[],
@@ -27,19 +27,20 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name='main',
+    name='Ct2',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
     upx=True,
     upx_exclude=[],
     runtime_tmpdir=None,
-    console=True,
+    console=False,
     disable_windowed_traceback=False,
     argv_emulation=False,
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+    icon='src\contyper\\assets\logo.png',
 )
 
 coll = COLLECT(
