@@ -1,7 +1,7 @@
-title: french
+title: Xakea Keyboard
 layers: 2
 sections:
-  characters:
+  "":
     - 0 a: [â, ɑ]
     - 1 A: [Â]
     - 0 c: [č]
